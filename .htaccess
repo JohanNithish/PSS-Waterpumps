@@ -1,0 +1,27 @@
+Options +FollowSymLinks
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R,L]
+
+RewriteBase /Johan/pss-waterpumps/pss-pumps-22-11-2024/
+
+RewriteCond %{REQUEST_URI} "/adminln/"
+RewriteRule (.*) $1 [L]
+
+RewriteCond %{THE_REQUEST} ^.*/index\.php
+RewriteRule ^(.*)index.php$ $1 [R=301,L]
+RewriteRule ^(.*)index/$ $1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^product\/([^\/]+)/$ product-details.php?slug_url=$1 [L]
+
+
+#RewriteCond %{REQUEST_FILENAME} !-f
+
+#RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+
+ErrorDocument 404     Johan/pss-waterpumps/pss-pumps-22-11-2024/404.php
+ErrorDocument 301     /http://psswaterpumps.com/
+
+
